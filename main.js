@@ -111,6 +111,9 @@ if (contrib) {
   else setTimeout(loadContrib, 200);
 }
 
+// ---------- gif-style clips: autoplay like a gif, but stay still with controls under reduced motion ----------
+if (reduced) document.querySelectorAll('video[autoplay]').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
+
 // ---------- project media: a short video loads on first hover (tap on touch) ----------
 document.querySelectorAll('.media[data-video]').forEach(box => {
   let video;
