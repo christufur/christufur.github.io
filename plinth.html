@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>plinth · christopher meraz</title>
-  <meta name="description" content="plinth, an offline desktop audio player built in rust and tauri">
+  <meta name="description" content="plinth, an offline desktop music player built in rust and tauri">
   <link rel="canonical" href="https://christuphor.dev/plinth.html">
   <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="plinth · christopher meraz">
-  <meta property="og:description" content="plinth, an offline desktop audio player built in rust and tauri">
+  <meta property="og:description" content="plinth, an offline desktop music player built in rust and tauri">
   <meta property="og:url" content="https://christuphor.dev/plinth.html">
   <meta property="og:image" content="https://christuphor.dev/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -37,27 +37,74 @@
 <main>
 <section>
   <h2>plinth</h2>
-  <p>offline desktop audio player for macos and linux. it plays the music files on your computer, with no account and no streaming.</p>
+  <figure class="shot"><img src="media/plinth.webp" alt="plinth library view: sidebar, album list and player bar" width="1280" height="800"></figure>
+  <p>an offline desktop music player for your own files. it can also pull audio from a youtube link into your library.</p>
+  <p>streaming apps rent you music, and local players often feel old. plinth is a fast, modern player for the music files you already own. it works with no network, starts from a cache in a moment, and sees new files as you add them. every online feature (lyrics, cover art, youtube import) is optional, and it never changes a file unless you tell it to.</p>
+  <p>we built it as a team of three over one semester. the design started in figma, and we changed it after three rounds of user studies (the last one had 7 participants in 5 sessions). each round gave us a list of fixes, and each fix went in as its own pull request.</p>
   <p class="links"><a href="https://github.com/christufur/plinth">code</a></p>
 </section>
 <section>
-  <h2>features</h2>
-  <ul>
-    <li>browse the library by artist, album or track</li>
-    <li>sort track lists by clicking a column header</li>
-    <li>build a queue, reorder it and see recently played tracks</li>
-    <li>shuffle, repeat, favorites and volume memory</li>
-    <li>playlists, saved on your computer</li>
-    <li>now playing screen and a popout player tinted by the cover art</li>
-    <li>light and dark themes</li>
-  </ul>
+  <h2>demo</h2>
+  <figure class="shot">
+    <video src="media/plinth-demo.mp4" controls playsinline preload="metadata" poster="media/plinth.webp" width="1200" height="750" aria-label="one-minute plinth demo: library, playback, youtube import, tag editing, smart playlists and lyrics"></video>
+    <figcaption>library, playback, youtube import, tag editing, smart playlists and lyrics</figcaption>
+  </figure>
+</section>
+<section>
+  <h2>library that keeps up with your folder</h2>
+  <p>choose a music folder and plinth reads the tags into a cache. the next launch opens from that cache right away, and a file watcher picks up added, removed or changed files. browse by tracks, albums, artists and playlists, with the keyboard alone if you like.</p>
+  <figure class="shot">
+    <video src="media/plinth-library.mp4#t=0.1" controls muted loop playsinline preload="metadata" width="960" height="600" aria-label="browsing the library"></video>
+  </figure>
+</section>
+<section>
+  <h2>playback</h2>
+  <p>gapless playback, so live albums and dj mixes do not stop between tracks. a queue you can reorder, shuffle, repeat (all or one), favorites, and the hardware media keys with os now-playing controls.</p>
+  <figure class="shot">
+    <video src="media/plinth-playback.mp4#t=0.1" controls muted loop playsinline preload="metadata" width="960" height="600" aria-label="queue and gapless playback"></video>
+  </figure>
+</section>
+<section>
+  <h2>youtube audio to your library</h2>
+  <p>paste a video link in the header. plinth strips the audio to an .m4a, saves it to your music folder, tidies the title, and shows where it saved the file.</p>
+  <figure class="shot">
+    <video src="media/plinth-youtube.mp4#t=0.1" controls muted loop playsinline preload="metadata" width="960" height="600" aria-label="stripping audio from a youtube link"></video>
+  </figure>
+</section>
+<section>
+  <h2>playlists and smart playlists</h2>
+  <p>make playlists by hand, with drag-to-reorder and a right-click menu. or make a smart playlist from rules, like <em>artist is x</em>, <em>year at least 2010</em> or <em>added in the last 30 days</em>. it updates by itself when the library changes.</p>
+  <figure class="shot">
+    <video src="media/plinth-smart-playlist.mp4#t=0.1" controls muted loop playsinline preload="metadata" width="960" height="600" aria-label="smart playlist editor"></video>
+  </figure>
+</section>
+<section>
+  <h2>tag editor, lyrics and cover art</h2>
+  <p>edit title, artist, album, year, track and disc in the app. one click cleans up youtube-style titles. synced lyrics from lrclib highlight on the now playing screen, and a click on a line seeks to it. missing album art comes from musicbrainz and the cover art archive. both are cached, and one switch turns all online lookups off.</p>
+  <figure class="shot">
+    <video src="media/plinth-tag-editor.mp4#t=0.1" controls muted loop playsinline preload="metadata" width="960" height="600" aria-label="cleaning up a downloaded track's tags"></video>
+  </figure>
+  <figure class="shot">
+    <video src="media/plinth-now-playing.mp4#t=0.1" controls muted loop playsinline preload="metadata" width="960" height="600" aria-label="now playing with synced lyrics"></video>
+  </figure>
+</section>
+<section>
+  <h2>mini player and themes</h2>
+  <p>a small always-on-top player window, a full now playing screen, and light and dark themes.</p>
+  <figure class="shot"><img src="media/plinth-dark.webp" alt="plinth in the dark theme" width="1120" height="700" loading="lazy"></figure>
+  <figure class="shot"><img src="media/plinth-light.webp" alt="plinth in the light theme" width="1120" height="700" loading="lazy"></figure>
+  <figure class="shot"><img src="media/plinth-mini.webp" alt="plinth mini player" width="720" height="208" loading="lazy"></figure>
 </section>
 <section>
   <h2>stack</h2>
+  <p class="stack">tauri 2 · sveltekit · svelte 5 · typescript · rust · rodio · lofty · yt-dlp · souvlaki</p>
+</section>
+<section>
+  <h2>team</h2>
   <ul>
-    <li><span class="hl">app</span> tauri 2</li>
-    <li><span class="hl">interface</span> sveltekit, typescript</li>
-    <li><span class="hl">audio</span> rust, rodio, symphonia</li>
+    <li><span class="hl">me</span> project lead. library and metadata view, play queue, playlists and smart playlists, player bar, figma-to-app restyle, mini player, now playing screen, gapless playback, media keys, tag editor, lyrics and cover art, folder watcher, fixes from the user studies</li>
+    <li><span class="hl">jason pena</span> youtube audio stripping back end, ci for macos, linux and windows, install docs</li>
+    <li><span class="hl">josh</span> front page wireframe layout, light/dark theme switch, survey 3 ui changes</li>
   </ul>
 </section>
 </main>

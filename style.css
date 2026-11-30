@@ -127,6 +127,10 @@ li::before { content: "- "; content: "- " / ""; color: var(--faint); }
 .chip.wip { border-color: var(--ink); color: var(--ink); }
 .blurb { font-size: .84rem; }
 .role, .stack { font-size: .76rem; color: var(--dim); }
+/* project page media: full frame, no 16:9 crop */
+.shot { display: flex; flex-direction: column; gap: 4px; }
+.shot img, .shot video { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--line); }
+.shot figcaption { font-size: .76rem; color: var(--dim); }
 .card:target h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
 footer { display: flex; flex-direction: column; gap: 4px; margin-top: 64px; color: var(--dim); font-size: .8125rem; text-align: center; }

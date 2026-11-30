@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "resume.html"
+        ],
+        "createdAt": "2026-11-02T00:59:23.348Z",
+        "reason": "user asked for the page to emulate the LaTeX resume PDF: 1.25 line height matches that typeset sheet"
+      }
+    ]
+  }
+}
