@@ -1,7 +1,7 @@
 // theme toggle, now playing, github graph, hover video, dotted mountains.
 // plain ES2020, no modules; every feature fails quietly so the static page always reads.
 
-const LB_USER = 'christuphor'; // listenbrainz; public reads need no token, empty hides the line
+const NOW_PLAYING_URL = 'https://now-playing.chrismeraz1.workers.dev'; // spotify proxy in tools/spotify; empty hides the line
 const GITHUB_USER = 'christufur';
 
 const SCRIPT_URL = document.currentScript ? document.currentScript.src : location.href; // only readable while the script first runs
@@ -35,20 +35,18 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
   window.dispatchEvent(new Event('themechange'));
 });
 
-// ---------- now playing (listenbrainz) ----------
+// ---------- now playing (spotify) ----------
 // any failure hides the line; the visitor never sees an error
 const np = document.getElementById('nowplaying');
 async function refreshNowPlaying() {
   try {
-    const lb = path => fetch(`https://api.listenbrainz.org/1/user/${LB_USER}/${path}`, { signal: AbortSignal.timeout(3000) })
-      .then(r => r.json()).then(j => j.payload.listens[0]);
-    const [now, last] = await Promise.all([lb('playing-now'), lb('listens?count=1')]);
-    const live = !!now;
-    const t = (now || last).track_metadata;
+    const r = await fetch(NOW_PLAYING_URL, { signal: AbortSignal.timeout(5000) });
+    if (!r.ok) throw new Error(r.status);
+    const t = await r.json(); // {live, name, artist, url}
+    const live = t.live;
     const a = document.createElement('a');
-    a.href = t.additional_info?.origin_url
-      || `https://listenbrainz.org/user/${LB_USER}/`;
-    a.textContent = `${t.track_name} · ${t.artist_name}`;
+    a.href = /^https:\/\//.test(t.url) ? t.url : 'https://open.spotify.com/'; // never a javascript: link
+    a.textContent = `${t.name} · ${t.artist}`;
     const lead = document.createElement('span');
     if (live) { lead.className = 'dot'; lead.textContent = '●'; } else lead.textContent = '♪';
     np.replaceChildren(lead, ` ${live ? 'currently playing' : 'last played'} — `, a);
@@ -58,9 +56,10 @@ async function refreshNowPlaying() {
     if (!np.dataset.ok) np.hidden = true; // a failed refresh keeps the last good track on screen
   }
 }
-if (np && LB_USER) {
+if (np && NOW_PLAYING_URL) {
   refreshNowPlaying();
-  setInterval(() => { if (!document.hidden) refreshNowPlaying(); }, 60000);
+  setInterval(() => { if (!document.hidden) refreshNowPlaying(); }, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshNowPlaying(); });
 }
 
 // ---------- github contributions (26 weeks) ----------
