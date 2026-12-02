@@ -1,8 +1,7 @@
 // theme toggle, now playing, github graph, hover video, dotted mountains.
 // plain ES2020, no modules; every feature fails quietly so the static page always reads.
 
-const LASTFM_KEY = '2c7b6f90d4275722bb83d722e459ae3f'; // TODO: read-only last.fm api key; empty hides the line
-const LASTFM_USER = 'christuphor';
+const LB_USER = 'christuphor'; // listenbrainz; public reads need no token, empty hides the line
 const GITHUB_USER = 'christufur';
 
 const SCRIPT_URL = document.currentScript ? document.currentScript.src : location.href; // only readable while the script first runs
@@ -36,19 +35,20 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
   window.dispatchEvent(new Event('themechange'));
 });
 
-// ---------- now playing (last.fm) ----------
+// ---------- now playing (listenbrainz) ----------
 // any failure hides the line; the visitor never sees an error
 const np = document.getElementById('nowplaying');
 async function refreshNowPlaying() {
   try {
-    const res = await fetch(
-      `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_KEY}&format=json&limit=1`,
-      { signal: AbortSignal.timeout(3000) });
-    const t = (await res.json()).recenttracks.track[0];
-    const live = t['@attr'] && t['@attr'].nowplaying === 'true';
+    const lb = path => fetch(`https://api.listenbrainz.org/1/user/${LB_USER}/${path}`, { signal: AbortSignal.timeout(3000) })
+      .then(r => r.json()).then(j => j.payload.listens[0]);
+    const [now, last] = await Promise.all([lb('playing-now'), lb('listens?count=1')]);
+    const live = !!now;
+    const t = (now || last).track_metadata;
     const a = document.createElement('a');
-    a.href = t.url;
-    a.textContent = `${t.name} · ${t.artist['#text']}`;
+    a.href = t.additional_info?.origin_url
+      || `https://listenbrainz.org/user/${LB_USER}/`;
+    a.textContent = `${t.track_name} · ${t.artist_name}`;
     const lead = document.createElement('span');
     if (live) { lead.className = 'dot'; lead.textContent = '●'; } else lead.textContent = '♪';
     np.replaceChildren(lead, ` ${live ? 'currently playing' : 'last played'} — `, a);
@@ -58,7 +58,7 @@ async function refreshNowPlaying() {
     if (!np.dataset.ok) np.hidden = true; // a failed refresh keeps the last good track on screen
   }
 }
-if (np && LASTFM_KEY) {
+if (np && LB_USER) {
   refreshNowPlaying();
   setInterval(() => { if (!document.hidden) refreshNowPlaying(); }, 60000);
 }
